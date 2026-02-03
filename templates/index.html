@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dog vs Cat Classifier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .upload-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #preview {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .btn-predict {
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="upload-container text-center">
+            <h2 class="mb-4">🐶 AI Dog vs Cat 🐱</h2>
+            <p class="text-muted">Tải ảnh thú cưng của bạn lên để AI nhận diện</p>
+
+            <form action="/" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <input class="form-control" type="file" name="file" id="imageInput" accept="image/*" required>
+                </div>
+
+                <img id="preview" src="#" alt="Preview">
+
+                <button type="submit" class="btn btn-primary btn-predict">Dự đoán ngay</button>
+            </form>
+
+            {% if label %}
+            <hr>
+            <div class="mt-4">
+                {% if filename %}
+                <div class="mb-3">
+                    <img src="{{ url_for('send_file', filename=filename) }}" class="img-fluid rounded"
+                        style="max-height: 300px;" alt="Uploaded Image">
+                </div>
+                {% endif %}
+                <h4>Kết quả: <span
+                        class="badge {% if label == 'Dog' %}bg-info{% else %}bg-warning text-dark{% endif %}">{{ label
+                        }}</span></h4>
+                <div class="progress mt-2" style="height: 25px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"
+                        style="width: {{ confidence }}%;" aria-valuenow="{{ confidence }}" aria-valuemin="0"
+                        aria-valuemax="100">
+                        {{ confidence }}%
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const preview = document.getElementById('preview');
+
+        imageInput.onchange = evt => {
+            const [file] = imageInput.files;
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+
+</html>
